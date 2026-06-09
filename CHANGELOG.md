@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.1] - 2026-06-06
+
+### Added
+
+#### 1.21.11更換mapping，更新到26.1
+- **@SuppressWarnings("unused")**：使用指令避免編譯器黃線
+- 
+
+
 ## [1.1.0] - 2026-04-09
 
 ### Added

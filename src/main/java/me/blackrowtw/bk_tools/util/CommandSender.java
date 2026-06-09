@@ -21,6 +21,9 @@
 package me.blackrowtw.bk_tools.util;
 
 import fi.dy.masa.malilib.util.game.wrap.GameWrap;
+import net.minecraft.client.Minecraft;
+// import net.minecraft.client.player.LocalPlayer;
+// import net.minecraft.network.chat.Component;
 
 /**
  * 命令發送工具
@@ -46,10 +49,23 @@ public class CommandSender {
             return false;
         }
 
+        // 🎯 拿到目前的玩家實例
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return false; // 玩家還沒進世界，發送失敗
+        }
+
         if (input.startsWith("/")) {
-            return GameWrap.sendCommand(input.substring(1));
+
+            // 2. 🎯 繞過 GameWrap！直接用原版連線發送「正統指令封包」
+            player.connection.sendCommand(input.substring(1));
+            // return GameWrap.sendCommand(input.substring(1));
+            return true;
         } else {
             return GameWrap.sendChatMessage(input);
+            
         }
     }
+
+
 }

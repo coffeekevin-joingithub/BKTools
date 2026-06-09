@@ -32,7 +32,7 @@ import fi.dy.masa.malilib.hotkeys.IHotkey;
 import fi.dy.masa.malilib.hotkeys.IKeybind;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
-import fi.dy.masa.malilib.util.JsonUtils;
+import fi.dy.masa.malilib.util.data.json.JsonUtils;
 
 /**
  * 命令綁定複合型 Config
@@ -46,7 +46,9 @@ public class ConfigCommandBind extends ConfigBase<ConfigCommandBind> implements 
     private final ConfigString command;
     private final ConfigHotkey hotkey;
     private final int index;
+    @SuppressWarnings("unused")
     private String lastCommand;
+    @SuppressWarnings("unused")
     private String lastHotkey;
 
     /**

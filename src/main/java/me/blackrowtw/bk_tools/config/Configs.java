@@ -36,7 +36,7 @@ import fi.dy.masa.malilib.config.options.ConfigBoolean;
 import fi.dy.masa.malilib.config.options.ConfigHotkey;
 import fi.dy.masa.malilib.hotkeys.IHotkey;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
-import fi.dy.masa.malilib.util.JsonUtils;
+import fi.dy.masa.malilib.util.data.json.JsonUtils;
 
 import me.blackrowtw.bk_tools.Reference;
 import me.blackrowtw.bk_tools.config.widget.ConfigBtnTrigger;
@@ -232,7 +232,7 @@ public class Configs implements IConfigHandler {
 
         @Override
         public void load() {
-                JsonElement element = JsonUtils.parseJsonFile(CONFIG_PATH.toFile());
+                JsonElement element = JsonUtils.parseJsonFile(CONFIG_PATH);
                 if (element != null && element.isJsonObject()) {
                         JsonObject root = element.getAsJsonObject();
                         ConfigUtils.readConfigBase(root, "generic", Generic.OPTIONS);
@@ -253,6 +253,6 @@ public class Configs implements IConfigHandler {
                 ConfigUtils.writeConfigBase(root, "commandBind", CommandBind.OPTIONS);
                 ConfigUtils.writeConfigBase(root, "commandBindLoop", CommandBindLoop.OPTIONS);
                 // 未來新增：ConfigUtils.writeXxxx(root, "_new_", _New_.OPTIONS);
-                JsonUtils.writeJsonToFile(root, CONFIG_PATH.toFile());
+                JsonUtils.writeJsonToFile(root, CONFIG_PATH);
         }
 }

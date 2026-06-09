@@ -34,6 +34,7 @@ import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetHoverInfo;
 import fi.dy.masa.malilib.gui.widgets.WidgetKeybindSettings;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptionsBase;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import fi.dy.masa.malilib.util.StringUtils;
 import me.blackrowtw.bk_tools.config.widget.ConfigCommandBind;
 import me.blackrowtw.bk_tools.config.widget.ConfigCommandBindList;
@@ -193,8 +194,8 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
             this.keybindButton.updateDisplayString();
             resetButton.setEnabled(entry.isModified());
         });
-
-        this.addTextField(field, listenerChange);
+        
+        this.addTextField(field, listenerChange, TextFieldType.STRING); // 作者標記 未來棄用舊方法
         this.addButton(this.keybindButton, this.host.getButtonPressListener());
         this.addButton(resetButton, listenerReset);
     }
@@ -390,7 +391,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
 
         @Override
         public void resetConfigOption() {
-            this.textField.setTextWrapper(this.commandConfig.getStringValue());
+            this.textField.setValueWrapper(this.commandConfig.getStringValue());
             this.keybindButton.updateDisplayString();
         }
     }
@@ -403,6 +404,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
         private final fi.dy.masa.malilib.config.options.ConfigStringList commandsConfig;
         private final ConfigButtonStringList listButton;
         private final ConfigButtonKeybind keybindButton;
+        @SuppressWarnings("unused")
         private final ConfigCommandBindList entry;
 
         CommandBindListResetter(fi.dy.masa.malilib.config.options.ConfigStringList commandsConfig,
@@ -458,7 +460,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
             boolean settingsChanged = !this.initialKeybindSettings.equals(
                     this.commandBindConfig.getKeybind().getSettings());
             boolean textPending = this.textField != null &&
-                    !this.initialCommandValue.equals(this.textField.textField().getTextWrapper());
+                    !this.initialCommandValue.equals(this.textField.textField().getValueWrapper());
             return commandChanged || hotkeyChanged || settingsChanged || textPending;
         }
         // ── ConfigCommandBindList 變更檢測 ──
@@ -483,7 +485,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
         // ── ConfigCommandBind: 將文字框內容寫入 command config ──
         if (this.commandBindConfig != null) {
             if (this.textField != null) {
-                String newText = this.textField.textField().getTextWrapper();
+                String newText = this.textField.textField().getValueWrapper();
                 if (!newText.equals(this.lastAppliedValue)) {
                     this.commandBindConfig.getCommandConfig().setValueFromString(newText);
                     this.lastAppliedValue = newText;

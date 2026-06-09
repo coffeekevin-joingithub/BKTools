@@ -34,7 +34,7 @@ public class Cn2TwReloadListener {
 
     public static void register() {
         ResourceLoader.get(PackType.CLIENT_RESOURCES)
-                .registerReloader(ID, (store, prepareExecutor, synchronizer, applyExecutor) -> CompletableFuture
+                .registerReloadListener(ID, (store, prepareExecutor, synchronizer, applyExecutor) -> CompletableFuture
                         .supplyAsync(
                                 () -> Cn2TwFallbackManager.getInstance()
                                         .prepare(Minecraft.getInstance().getResourceManager()),

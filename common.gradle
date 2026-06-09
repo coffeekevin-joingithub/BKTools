@@ -70,16 +70,34 @@ dependencies {
 			? "com.github.sakura-ryoko:malilib:${project.malilib_version}"
 			: "fi.dy.masa.malilib:${project.malilib_version}")
 	autoCompileOnly(malilibNotation)
-	modLocalRuntime(malilibNotation) // 只在 runClient 時自動載入
+	if (unobfuscated) {
+		runtimeOnly(malilibNotation)
+	} else {
+		modLocalRuntime(malilibNotation)
+	}
 
 	// ModMenu
 	autoCompileOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
-	modLocalRuntime "com.terraformersmc:modmenu:${project.mod_menu_version}" // 只在 runClient 時自動載入
+	if (unobfuscated) {
+		runtimeOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
+	} else {
+		modLocalRuntime "com.terraformersmc:modmenu:${project.mod_menu_version}"
+	}
 
-	// modmenu 的依賴
-	modLocalRuntime(fabricApi.module("fabric-screen-api-v1", project.fabric_api_version))
-	modLocalRuntime(fabricApi.module("fabric-key-binding-api-v1", project.fabric_api_version))
-	modLocalRuntime(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
+	// modmenu 的依賴 (optional, may not exist in newer fabric api)
+	def addModMenuRuntime = { String moduleName ->
+		try {
+			def dep = fabricApi.module(moduleName, project.fabric_api_version)
+			if (unobfuscated) {
+				runtimeOnly(dep)
+			} else {
+				modLocalRuntime(dep)
+			}
+		} catch (ignored) {}
+	}
+	addModMenuRuntime("fabric-screen-api-v1")
+	addModMenuRuntime("fabric-key-binding-api-v1")
+	addModMenuRuntime("fabric-lifecycle-events-v1")
 
 	// FabricApi
 	def fabricApiModules = []
@@ -232,6 +250,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
+	int toolchainVersion = JAVA_COMPATIBILITY.name().split('_').last().toInteger()
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(toolchainVersion)
+	}
 	sourceCompatibility = JAVA_COMPATIBILITY
 	targetCompatibility = JAVA_COMPATIBILITY
 

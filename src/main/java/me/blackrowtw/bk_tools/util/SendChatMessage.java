@@ -22,6 +22,8 @@ package me.blackrowtw.bk_tools.util;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+// import net.minecraft.client.multiplayer.chat.GuiMessageSource;
+// import net.minecraft.network.chat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -121,6 +123,14 @@ public class SendChatMessage {
         // }
         // #endif
 
-        Minecraft.getInstance().gui.getChat().addMessage(component);
-    }
+        // Minecraft.getInstance().gui.getChat().addMessage((Component)component,
+        // // 1. 強制轉型成標準 Component
+        // null,                            // 2. 簽章填 null
+        // GuiMessageSource.SYSTEM_CLIENT,  // 3. 來源填我們剛查到的 SYSTEM_CLIENT
+        // null                             // 4. 標籤填 null
+        // );
+
+        // 因應更新改成
+        Minecraft.getInstance().player.sendSystemMessage((Component) component);
+        }
 }

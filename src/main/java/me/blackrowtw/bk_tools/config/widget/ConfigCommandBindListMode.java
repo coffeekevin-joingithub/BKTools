@@ -40,7 +40,7 @@ import fi.dy.masa.malilib.hotkeys.KeybindSettings;
  * GUI 排版：[循環模式][Sequential ▼][模式切換快捷鍵][⚙][↺]
  */
 public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListMode> implements IHotkey {
-
+    @SuppressWarnings("unused")
     private final ConfigCommandBindList parent;
     private final ConfigOptionList loopMode;
     private final ConfigHotkey modeHotkey;
