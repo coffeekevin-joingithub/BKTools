@@ -2,7 +2,13 @@
  * This file is part of the BKTools project, licensed under the
  * GNU Lesser General Public License v3.0
  *
- * Copyright (C) 2026  Fallen_Breath and contributors
+ * Copyright (C) 2026 BlacKrowtw (Template by Fallen_Breath, Uses malilib by masa & sakura-ryoko)
+ *
+ * Based on fabric-mod-template by Fallen_Breath
+ * See: https://github.com/Fallen-Breath/fabric-mod-template
+ *
+ * This project uses the malilib library by masa and sakura-ryoko
+ * See: https://github.com/sakura-ryoko/malilib
  *
  * BKTools is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -18,6 +24,7 @@
  * along with BKTools.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+
 package me.blackrowtw.bk_tools.config.gui;
 
 import fi.dy.masa.malilib.config.IConfigBase;
@@ -28,7 +35,6 @@ import fi.dy.masa.malilib.config.gui.ConfigOptionListenerResetConfig.ConfigReset
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
-import fi.dy.masa.malilib.gui.button.ConfigButtonStringList;
 import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetHoverInfo;
@@ -40,7 +46,8 @@ import me.blackrowtw.bk_tools.config.widget.ConfigCommandBind;
 import me.blackrowtw.bk_tools.config.widget.ConfigCommandBindList;
 import me.blackrowtw.bk_tools.config.widget.ConfigCommandBindListMode;
 import me.blackrowtw.bk_tools.config.widget.ConfigBtnTrigger;
-import me.blackrowtw.bk_tools.config.gui.button.ConfigBtnTriggerButton;
+import me.blackrowtw.bk_tools.config.gui.custom_render.TriggerButton;
+import me.blackrowtw.bk_tools.config.gui.custom_render.CommandListButton;
 
 /**
  * BKTools 自訂 GUI Widget
@@ -85,7 +92,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
 
     // ── 共用 Widget 引用 ──
     private ConfigButtonKeybind keybindButton;
-    private ConfigButtonStringList stringListButton;
+    private CommandListButton stringListButton;
 
     public BKToolsWidgetConfigOption(int x, int y, int width, int height, int labelWidth, int configWidth,
             fi.dy.masa.malilib.gui.GuiConfigsBase.ConfigOptionWrapper wrapper,
@@ -194,8 +201,8 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
             this.keybindButton.updateDisplayString();
             resetButton.setEnabled(entry.isModified());
         });
-        
-        this.addTextField(field, listenerChange, TextFieldType.STRING); // 作者標記 未來棄用舊方法
+
+        this.addTextField(field, listenerChange, TextFieldType.STRING);
         this.addButton(this.keybindButton, this.host.getButtonPressListener());
         this.addButton(resetButton, listenerReset);
     }
@@ -226,9 +233,9 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
 
         x += labelWidth + 10;
 
-        // 命令清單按鈕（65%），顯示「N commands」，左右各內縮 2px
+        // 命令清單按鈕（65%），顯示「N commands」，黑底白框樣式
         int listButtonWidth = (int) ((configWidth - 22) * 0.65);
-        this.stringListButton = new ConfigButtonStringList(
+        this.stringListButton = new CommandListButton(
                 x + 1, y, listButtonWidth - 2, configHeight, entry.getCommandsConfig(), this.host,
                 this.host.getDialogHandler());
         this.updateStringListButtonDisplay(entry);
@@ -362,7 +369,7 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
         // 觸發按鈕 使用自訂灰色背景 + hover 淡藍色文字
         // 扣除重設按鈕空間（14px）以及設定按鈕空間（22px）
         int btnWidth = configWidth;
-        ConfigBtnTriggerButton triggerBtn = new ConfigBtnTriggerButton(
+        TriggerButton triggerBtn = new TriggerButton(
                 x + 4, y + 1, btnWidth + 22, configHeight, entry);
         triggerBtn.updateDisplayString();
 
@@ -402,13 +409,13 @@ public class BKToolsWidgetConfigOption extends WidgetConfigOption {
      */
     private static class CommandBindListResetter extends ConfigResetterBase {
         private final fi.dy.masa.malilib.config.options.ConfigStringList commandsConfig;
-        private final ConfigButtonStringList listButton;
+        private final CommandListButton listButton;
         private final ConfigButtonKeybind keybindButton;
         @SuppressWarnings("unused")
         private final ConfigCommandBindList entry;
 
         CommandBindListResetter(fi.dy.masa.malilib.config.options.ConfigStringList commandsConfig,
-                ConfigButtonStringList listButton, ConfigButtonKeybind keybindButton,
+                CommandListButton listButton, ConfigButtonKeybind keybindButton,
                 ConfigCommandBindList entry) {
             this.commandsConfig = commandsConfig;
             this.listButton = listButton;

@@ -2,7 +2,13 @@
  * This file is part of the BKTools project, licensed under the
  * GNU Lesser General Public License v3.0
  *
- * Copyright (C) 2026  Fallen_Breath and contributors
+ * Copyright (C) 2026 BlacKrowtw (Template by Fallen_Breath, Uses malilib by masa & sakura-ryoko)
+ *
+ * Based on fabric-mod-template by Fallen_Breath
+ * See: https://github.com/Fallen-Breath/fabric-mod-template
+ *
+ * This project uses the malilib library by masa and sakura-ryoko
+ * See: https://github.com/sakura-ryoko/malilib
  *
  * BKTools is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -101,7 +107,7 @@ public class GuiConfigs extends GuiConfigsBase {
                 List<IConfigBase> all = new ArrayList<>();
                 all.addAll(Configs.Generic.OPTIONS);
                 all.addAll(Configs.CommandBind.OPTIONS);
-                all.addAll(Configs.CommandBindLoop.OPTIONS);
+                all.addAll(Configs.commandBindList.OPTIONS);
                 // all.addAll(Configs.Cn2Tw.OPTIONS);
                 // 未來新增：all.addAll(_New_.OPTIONS);
                 yield ConfigOptionWrapper.createFor(all);
@@ -109,11 +115,11 @@ public class GuiConfigs extends GuiConfigsBase {
             case COMMAND_BIND -> {
                 List<IConfigBase> cmb = new ArrayList<>();
                 cmb.addAll(Configs.CommandBind.OPTIONS);
-                cmb.addAll(Configs.CommandBindLoop.OPTIONS);
+                cmb.addAll(Configs.commandBindList.OPTIONS);
                 yield ConfigOptionWrapper.createFor(cmb);
             }
-            // case COMMAND_BIND_LOOP ->
-            // ConfigOptionWrapper.createFor(Configs.CommandBindLoop.OPTIONS);
+            // case COMMAND_BIND_LIST ->
+            // ConfigOptionWrapper.createFor(Configs.commandBindList.OPTIONS);
             // case CN2TW -> ConfigOptionWrapper.createFor(Configs.Cn2Tw.OPTIONS);
             // case TEST -> ConfigOptionWrapper.createFor(Configs.Test.HOTKEYS);
             case TEST -> {

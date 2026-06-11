@@ -2,7 +2,13 @@
  * This file is part of the BKTools project, licensed under the
  * GNU Lesser General Public License v3.0
  *
- * Copyright (C) 2026  Fallen_Breath and contributors
+ * Copyright (C) 2026 BlacKrowtw (Template by Fallen_Breath, Uses malilib by masa & sakura-ryoko)
+ *
+ * Based on fabric-mod-template by Fallen_Breath
+ * See: https://github.com/Fallen-Breath/fabric-mod-template
+ *
+ * This project uses the malilib library by masa and sakura-ryoko
+ * See: https://github.com/sakura-ryoko/malilib
  *
  * BKTools is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -32,6 +38,8 @@ import fi.dy.masa.malilib.hotkeys.IKeybind;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
 
+import me.blackrowtw.bk_tools.util.HotkeyMessage;
+
 /**
  * 命令清單循環模式切換 Config
  * 包含循環模式選擇和模式切換快捷鍵
@@ -40,7 +48,7 @@ import fi.dy.masa.malilib.hotkeys.KeybindSettings;
  * GUI 排版：[循環模式][Sequential ▼][模式切換快捷鍵][⚙][↺]
  */
 public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListMode> implements IHotkey {
-    @SuppressWarnings("unused")
+@SuppressWarnings("unused")
     private final ConfigCommandBindList parent;
     private final ConfigOptionList loopMode;
     private final ConfigHotkey modeHotkey;
@@ -55,16 +63,18 @@ public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListM
      * @param comment       註解文字
      */
     public ConfigCommandBindListMode(String name, ConfigCommandBindList parent,
-            LoopMode defaultMode, String defaultHotkey, String comment) {
+            ButtonLoopMode defaultMode, String defaultHotkey, String comment) {
         super(ConfigType.HOTKEY, name, comment);
         this.parent = parent;
-        this.loopMode = new ConfigOptionList(name + "_loopMode", defaultMode, comment);
-        this.modeHotkey = new ConfigHotkey(name + "_modeHotkey", defaultHotkey, KeybindSettings.PRESS_ALLOWEXTRA);
+        this.loopMode = new ConfigOptionList(name, defaultMode, comment);
+        this.modeHotkey = new ConfigHotkey(name + "_hotkey", defaultHotkey, KeybindSettings.PRESS_ALLOWEXTRA);
 
         // 設定模式切換快捷鍵回調：按下後循環切換模式
         this.modeHotkey.getKeybind().setCallback((action, key) -> {
             if (action == KeyAction.PRESS) {
-                this.cycleMode();
+                ButtonLoopMode newMode = this.cycleMode();
+                int listIndex = this.getListIndex();
+                HotkeyMessage.printCMBLModeSwitch(listIndex, newMode);
             }
             return true;
         });
@@ -72,11 +82,28 @@ public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListM
 
     /**
      * 循環切換模式：Sequential → Random → Fixed → Sequential...
+     * 返回切換後的新模式
      */
-    private void cycleMode() {
-        LoopMode current = (LoopMode) this.loopMode.getOptionListValue();
-        LoopMode next = (LoopMode) current.cycle(true);
+    private ButtonLoopMode cycleMode() {
+        ButtonLoopMode current = (ButtonLoopMode) this.loopMode.getOptionListValue();
+        ButtonLoopMode next = (ButtonLoopMode) current.cycle(true);
         this.loopMode.setOptionListValue(next);
+        return next;
+    }
+    
+    /**
+     * 取得列表編號（從 config name 解析，如 "list_1_mode" -> 1）
+     */
+    private int getListIndex() {
+        String name = this.getName();
+        if (name.startsWith("list_") && name.endsWith("_mode")) {
+            try {
+                return Integer.parseInt(name.substring(5, name.length() - 5));
+            } catch (NumberFormatException e) {
+                return 0;
+            }
+        }
+        return 0;
     }
 
     /**
@@ -178,7 +205,7 @@ public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListM
             }
         } catch (Exception e) {
             fi.dy.masa.malilib.MaLiLib.LOGGER.warn(
-                "Failed to set config value for '{}' from JSON: {}", this.getName(), element);
+                    "Failed to set config value for '{}' from JSON: {}", this.getName(), element);
         }
     }
 
@@ -200,6 +227,6 @@ public class ConfigCommandBindListMode extends ConfigBase<ConfigCommandBindListM
     @Override
     public String getConfigGuiDisplayName() {
         return fi.dy.masa.malilib.util.StringUtils.translate(
-                "bk_tools.config.commandBindListMode.name." + this.getName());
+                "bk_tools.config.commandBindList.name." + this.getName());
     }
 }
