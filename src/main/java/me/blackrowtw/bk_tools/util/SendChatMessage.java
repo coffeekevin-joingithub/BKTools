@@ -2,7 +2,13 @@
  * This file is part of the BKTools project, licensed under the
  * GNU Lesser General Public License v3.0
  *
- * Copyright (C) 2026  Fallen_Breath and contributors
+ * Copyright (C) 2026 BlacKrowtw (Template by Fallen_Breath, Uses malilib by masa & sakura-ryoko)
+ *
+ * Based on fabric-mod-template by Fallen_Breath
+ * See: https://github.com/Fallen-Breath/fabric-mod-template
+ *
+ * This project uses the malilib library by masa and sakura-ryoko
+ * See: https://github.com/sakura-ryoko/malilib
  *
  * BKTools is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -18,12 +24,11 @@
  * along with BKTools.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+
 package me.blackrowtw.bk_tools.util;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-// import net.minecraft.client.multiplayer.chat.GuiMessageSource;
-// import net.minecraft.network.chat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -123,14 +128,6 @@ public class SendChatMessage {
         // }
         // #endif
 
-        // Minecraft.getInstance().gui.getChat().addMessage((Component)component,
-        // // 1. 強制轉型成標準 Component
-        // null,                            // 2. 簽章填 null
-        // GuiMessageSource.SYSTEM_CLIENT,  // 3. 來源填我們剛查到的 SYSTEM_CLIENT
-        // null                             // 4. 標籤填 null
-        // );
-
-        // 因應更新改成
         Minecraft.getInstance().player.sendSystemMessage((Component) component);
-        }
+    }
 }

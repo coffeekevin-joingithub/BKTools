@@ -2,7 +2,13 @@
  * This file is part of the BKTools project, licensed under the
  * GNU Lesser General Public License v3.0
  *
- * Copyright (C) 2026  Fallen_Breath and contributors
+ * Copyright (C) 2026 BlacKrowtw (Template by Fallen_Breath, Uses malilib by masa & sakura-ryoko)
+ *
+ * Based on fabric-mod-template by Fallen_Breath
+ * See: https://github.com/Fallen-Breath/fabric-mod-template
+ *
+ * This project uses the malilib library by masa and sakura-ryoko
+ * See: https://github.com/sakura-ryoko/malilib
  *
  * BKTools is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -17,6 +23,7 @@
  * You should have received a copy of the GNU Lesser General Public License
  * along with BKTools.  If not, see <https://www.gnu.org/licenses/>.
  */
+
 
 package me.blackrowtw.bk_tools.config.widget;
 
@@ -33,6 +40,9 @@ import fi.dy.masa.malilib.hotkeys.IKeybind;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
 import fi.dy.masa.malilib.util.data.json.JsonUtils;
+
+import me.blackrowtw.bk_tools.util.CommandSender;
+import me.blackrowtw.bk_tools.util.HotkeyMessage;
 
 /**
  * 命令綁定複合型 Config
@@ -65,10 +75,11 @@ public class ConfigCommandBind extends ConfigBase<ConfigCommandBind> implements 
         this.command = new ConfigString("command_" + index, defaultCommand);
         this.hotkey = new ConfigHotkey("hotkey_" + index, defaultHotkey, KeybindSettings.PRESS_ALLOWEXTRA);
 
-        // 設定快捷鍵回調：按下快捷鍵時執行命令
+// 設定快捷鍵回調：按下快捷鍵時執行命令
         this.hotkey.getKeybind().setCallback((action, key) -> {
             if (action == KeyAction.PRESS) {
-                this.execute();
+                String cmd = this.executeAndGetCommand();
+                HotkeyMessage.printExecuteCommand("CMB", this.index, cmd);
             }
             return true;
         });
@@ -76,11 +87,20 @@ public class ConfigCommandBind extends ConfigBase<ConfigCommandBind> implements 
         this.updateLastValues();
     }
 
-    /**
+/**
      * 執行綁定的命令
      */
     public void execute() {
         me.blackrowtw.bk_tools.util.CommandSender.send(this.command.getStringValue());
+    }
+    
+    /**
+     * 執行綁定的命令並返回命令字串（用於消息顯示）
+     */
+    public String executeAndGetCommand() {
+        String cmd = this.command.getStringValue();
+        CommandSender.send(cmd);
+        return cmd;
     }
 
     /**
